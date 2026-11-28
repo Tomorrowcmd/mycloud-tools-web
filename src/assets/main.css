@@ -1,0 +1,281 @@
+@import 'tailwindcss';
+
+/* Element Plus 的暗色变量依赖 html.dark，这里把 Tailwind 的 dark: 变体也绑定到同一个 class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', system-ui, -apple-system,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --color-brand-50: #eef5ff;
+  --color-brand-100: #d9e8ff;
+  --color-brand-200: #bcd7ff;
+  --color-brand-300: #8ebfff;
+  --color-brand-400: #599dff;
+  --color-brand-500: #3378ff;
+  --color-brand-600: #1d57f5;
+  --color-brand-700: #1643e1;
+  --color-brand-800: #1838b6;
+  --color-brand-900: #1a348f;
+  --color-brand-950: #152157;
+}
+
+@layer base {
+  :root {
+    --ct-bg: #f5f7fb;
+    --ct-bg-elevated: #ffffff;
+    --ct-bg-muted: #eef1f6;
+    --ct-border: #e2e8f0;
+    --ct-text: #1a2233;
+    --ct-text-secondary: #5b6577;
+    --ct-text-muted: #8b95a7;
+    --ct-header-bg: rgba(255, 255, 255, 0.86);
+    --ct-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -12px rgba(16, 24, 40, 0.12);
+  }
+
+  .dark {
+    --ct-bg: #0f1420;
+    --ct-bg-elevated: #161c2b;
+    --ct-bg-muted: #1d2436;
+    --ct-border: #262f45;
+    --ct-text: #e6eaf2;
+    --ct-text-secondary: #a3adbf;
+    --ct-text-muted: #6f7a8e;
+    --ct-header-bg: rgba(15, 20, 32, 0.86);
+    --ct-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ct-bg);
+    color: var(--ct-text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  /* Element Plus 主色与站点品牌色对齐 */
+  :root {
+    --el-color-primary: #3378ff;
+    --el-border-radius-base: 8px;
+    --el-font-size-base: 14px;
+  }
+
+  .dark {
+    --el-bg-color: #161c2b;
+    --el-bg-color-overlay: #1a2132;
+    --el-bg-color-page: #0f1420;
+    --el-border-color: #2b3448;
+    --el-border-color-light: #262f45;
+    --el-border-color-lighter: #212a3d;
+    --el-fill-color-blank: #161c2b;
+    --el-text-color-primary: #e6eaf2;
+    --el-text-color-regular: #c3cad8;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--ct-text-muted) 40%, transparent);
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--ct-text-muted) 65%, transparent);
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .ct-card {
+    background-color: var(--ct-bg-elevated);
+    border: 1px solid var(--ct-border);
+    border-radius: 12px;
+    box-shadow: var(--ct-shadow);
+  }
+
+  .ct-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ct-text-secondary);
+  }
+
+  .ct-mono {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+
+  .ct-result-block {
+    background-color: var(--ct-bg-muted);
+    border: 1px solid var(--ct-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--ct-text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.7;
+    word-break: break-all;
+    white-space: pre-wrap;
+  }
+
+  .ct-tool-card {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--ct-border);
+    background-color: var(--ct-bg-elevated);
+    transition:
+      border-color 0.18s ease,
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .ct-tool-card:hover {
+    border-color: var(--color-brand-400);
+    transform: translateY(-2px);
+    box-shadow: var(--ct-shadow);
+  }
+
+  .ct-prose {
+    color: var(--ct-text);
+    line-height: 1.75;
+    word-break: break-word;
+  }
+
+  .ct-prose h1,
+  .ct-prose h2,
+  .ct-prose h3,
+  .ct-prose h4 {
+    font-weight: 700;
+    margin: 1.1em 0 0.5em;
+    line-height: 1.35;
+  }
+
+  .ct-prose h1 {
+    font-size: 1.6em;
+  }
+  .ct-prose h2 {
+    font-size: 1.35em;
+  }
+  .ct-prose h3 {
+    font-size: 1.15em;
+  }
+
+  .ct-prose p {
+    margin: 0.6em 0;
+  }
+
+  .ct-prose ul,
+  .ct-prose ol {
+    margin: 0.6em 0;
+    padding-left: 1.5em;
+  }
+
+  .ct-prose ul {
+    list-style: disc;
+  }
+  .ct-prose ol {
+    list-style: decimal;
+  }
+
+  .ct-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    background-color: var(--ct-bg-muted);
+  }
+
+  .ct-prose pre {
+    background-color: var(--ct-bg-muted);
+    border: 1px solid var(--ct-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    margin: 0.8em 0;
+  }
+
+  .ct-prose pre code {
+    padding: 0;
+    background: transparent;
+  }
+
+  .ct-prose blockquote {
+    border-left: 3px solid var(--color-brand-400);
+    padding-left: 12px;
+    color: var(--ct-text-secondary);
+    margin: 0.8em 0;
+  }
+
+  .ct-prose table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.8em 0;
+  }
+
+  .ct-prose th,
+  .ct-prose td {
+    border: 1px solid var(--ct-border);
+    padding: 6px 10px;
+    text-align: left;
+  }
+
+  .ct-prose th {
+    background-color: var(--ct-bg-muted);
+  }
+
+  .ct-prose a {
+    color: var(--color-brand-500);
+    text-decoration: underline;
+  }
+
+  .ct-prose hr {
+    border: none;
+    border-top: 1px solid var(--ct-border);
+    margin: 1.2em 0;
+  }
+
+  .ct-prose img {
+    max-width: 100%;
+  }
+}
+
+/* Element Plus 细节微调 */
+.el-textarea__inner,
+.el-input__inner {
+  font-family: inherit;
+}
+
+.ct-mono .el-textarea__inner,
+.ct-mono .el-input__inner,
+.el-textarea__inner.ct-mono-inner,
+.el-input__inner.ct-mono-inner {
+  font-family: var(--font-mono);
+}
+
+.el-card {
+  --el-card-border-radius: 12px;
+}
